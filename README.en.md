@@ -44,6 +44,14 @@ python px4/offboard.py huit          # fly it in offboard mode via MAVSDK
 python -m crazyflie.sil              # C controller tested in the simulator (ctypes)
 ```
 
+## Gallery
+
+| Takeoff | Step + 45° yaw | 3 N wind gust |
+|---|---|---|
+| ![décollage](results/decollage/animation.gif) | ![échelon](results/echelon/animation.gif) | ![vent](results/vent/animation.gif) |
+| **Mission: 3 m square** | **Figure eight, simulated GPS + ESKF** | **Hover then figure eight (filter comparison)** |
+| ![mission](results/mission/animation.gif) | ![huit gps](results/huit_gps/animation.gif) | ![filtres](results/filtres/animation.gif) |
+
 ## How it works
 
 **Control:** four nested loops: position (P) → velocity (PI + feedforward) → attitude (P on quaternion

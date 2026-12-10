@@ -24,6 +24,14 @@ python robustesse.py -n 40     # 40 vols avec un drone réel différent du modè
 python -m pytest -q            # 25 tests
 ```
 
+## Galerie
+
+| Décollage | Échelon brutal + lacet de 45° | Rafale de vent de 3 N |
+|---|---|---|
+| ![décollage](results/decollage/animation.gif) | ![échelon](results/echelon/animation.gif) | ![vent](results/vent/animation.gif) |
+| **Mission : carré de 3 m** | **Huit avec GPS simulé + ESKF** | **Stationnaire puis huit (comparaison des filtres)** |
+| ![mission](results/mission/animation.gif) | ![huit gps](results/huit_gps/animation.gif) | ![filtres](results/filtres/animation.gif) |
+
 ## Structure
 
 | Fichier | Rôle |
