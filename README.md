@@ -3,8 +3,8 @@
 Simulateur de quadricoptère écrit de zéro en Python : modèle physique 6 degrés de liberté,
 commande en cascade de même architecture que les autopilotes PX4 / ArduPilot, capteurs
 bruités et filtre de Kalman (ESKF), tests de robustesse, visualisation 3D. Les mêmes
-trajectoires pilotent ensuite le vrai logiciel de vol PX4 dans Gazebo. Le projet ira
-jusqu'au drone réel
+trajectoires pilotent ensuite le vrai logiciel de vol PX4 dans Gazebo. Enfin, le contrôleur
+est traduit en C et compilé dans le firmware d'un Crazyflie 2.1+ pour voler sur le drone réel
 (voir [feuille de route](docs/feuille_de_route.md) et [guide matériel](docs/materiel.md)).
 
 ![huit](results/huit/animation.gif)
@@ -19,7 +19,7 @@ python main.py vent --show     # ouvre les graphes à l'écran
 python main.py huit --capteurs gps   # vol avec capteurs bruités + ESKF (ou --capteurs mocap)
 python main.py filtres         # compare ESKF, Mahony et gyro seul
 python robustesse.py -n 40     # 40 vols avec un drone réel différent du modèle
-python -m pytest -q            # 19 tests
+python -m pytest -q            # 25 tests
 ```
 
 ## Structure
@@ -39,6 +39,7 @@ python -m pytest -q            # 19 tests
 | `main.py` | Scénarios prêts à lancer |
 | `robustesse.py` | Vols de Monte-Carlo avec erreurs de modèle |
 | `px4/` | PX4 v1.18 + Gazebo dans Docker, pilotage offboard avec MAVSDK (`offboard.py`) |
+| `crazyflie/` | Contrôleur en C pour le firmware du Crazyflie, test SIL, compilation, script de vol |
 | `tests/` | Tests du modèle, du mixeur et du vol en boucle fermée |
 
 ## Modèle physique
@@ -176,6 +177,33 @@ python px4/offboard.py huit        # terminal 2 : décollage PX4, huit en offboa
 
   La prochaine étape est d'aligner les deux : mêmes paramètres physiques et mêmes capteurs.
 
+## Phase 4 : notre contrôleur en C, dans le firmware d'un vrai drone
+
+Détails, achats et procédure de premier vol : [docs/phase4_crazyflie.md](docs/phase4_crazyflie.md).
+
+La cascade est traduite en C pur (`crazyflie/app_cascade/src/cascade.c`). Ce **même fichier** est :
+- testé dans le simulateur Python via ctypes, avec le modèle du Crazyflie 2.1+ (30 g, constantes
+  du firmware) et une copie de son mixeur (`crazyflie/sil.py`) ;
+- compilé dans le firmware officiel 2026.08 comme contrôleur « out of tree »
+  (`./crazyflie/compiler_firmware.sh` → `cf2.bin`, Docker `bitcraze/builder`).
+
+| Vérification | Résultat |
+|---|---|
+| C comparé au Python, 2000 états aléatoires | écart relatif ≤ 2·10⁻⁶ (précision float32) |
+| Huit 1,2 m × 0,6 m, code C, état exact | 4,2 cm RMS |
+| Idem avec Flow deck simulé (sans position absolue) + ESKF | 4,6 cm RMS |
+| Masse +10 % / moteur −10 % / moteurs à 50 ms | 5,2 / 4,5 / 4,2 cm RMS |
+| Firmware compilé | 0 avertissement, 30 % de la flash utilisés |
+
+```bash
+./crazyflie/compiler_firmware.sh                         # firmware avec notre contrôleur
+cfloader flash crazyflie/app_cascade/build/cf2.bin stm32-fw
+python -m crazyflie.vol huit                             # vol réel (stabilizer.controller = 6)
+python -m crazyflie.vol huit --controleur pid            # même vol avec le PID de Bitcraze
+```
+
+Le vol réel est la prochaine étape : il attend le matériel.
+
 ## Suite
 
-Voir [docs/feuille_de_route.md](docs/feuille_de_route.md) : drone réel.
+Voir [docs/feuille_de_route.md](docs/feuille_de_route.md).

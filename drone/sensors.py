@@ -34,6 +34,10 @@ class SensorConfig:
 
 GPS = SensorConfig()
 MOCAP = SensorConfig(pos_rate=100.0, pos_noise=(0.005, 0.005, 0.005), vel_noise=None, name="mocap")
+# Crazyflie + Flow deck v2 : flux optique (vitesse horizontale) + capteur de distance (hauteur),
+# pas de position absolue en xy (elle dérive lentement), boussole peu fiable en intérieur.
+FLOW = SensorConfig(gyro_noise=0.01, acc_noise=0.1, pos_rate=100.0, pos_noise=None, vel_noise=0.05,
+                    baro_rate=100.0, baro_noise=0.01, mag_noise=0.1, name="flow")
 
 
 class Sensors:
@@ -65,7 +69,8 @@ class Sensors:
         if self._due("mag", t, c.mag_rate):
             meas["yaw"] = quat_to_euler(x[6:10])[2] + rng.normal(0, c.mag_noise)
         if self._due("pos", t, c.pos_rate):
-            meas["pos"] = x[0:3] + rng.normal(0, 1, 3) * np.array(c.pos_noise)
+            if c.pos_noise is not None:       # None = pas de position absolue (flux optique)
+                meas["pos"] = x[0:3] + rng.normal(0, 1, 3) * np.array(c.pos_noise)
             if c.vel_noise is not None:
                 meas["vel"] = x[3:6] + rng.normal(0, c.vel_noise, 3)
         return meas

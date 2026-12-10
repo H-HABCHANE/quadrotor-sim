@@ -2,3 +2,4 @@ numpy>=1.26
 matplotlib>=3.8
 pytest>=8
 mavsdk-grpc        # phase 3 : pilotage de PX4 (API classique de MAVSDK-Python)
+cflib              # phase 4 : liaison radio avec le Crazyflie

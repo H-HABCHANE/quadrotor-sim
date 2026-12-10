@@ -23,12 +23,16 @@ Détails : [phase3_px4.md](phase3_px4.md)
 - [ ] Régler les gains de PX4 (MPC_XY_P, MPC_XY_VEL_P_ACC…) et mesurer le gain
 - [ ] Option : ROS 2 si tu vises la robotique
 
-## Phase 4 — Drone réel
-Voir [materiel.md](materiel.md). Deux options, à choisir selon le but :
-- **A. Code embarqué** : micro-drone open source (Crazyflie), sur lequel tu écris ton propre
-  contrôleur en C. Sans danger en intérieur.
-- **B. Drone complet** : châssis de 450 mm + contrôleur de vol PX4, piloté par ton code de
-  la phase 3.
+## Phase 4 — Drone réel : Crazyflie 2.1+ avec notre contrôleur en C
+Détails : [phase4_crazyflie.md](phase4_crazyflie.md)
+- [x] Contrôleur en C pur (`cascade.c`), identique au Python à la précision float32 près
+- [x] Test SIL : le code C vole dans le simulateur avec le modèle du Crazyflie et une copie de son mixeur
+- [x] Flow deck simulé (vitesse + hauteur, sans position absolue), robustesse masse/moteurs
+- [x] Firmware 2026.08 compilé avec le contrôleur « out of tree » (Docker), paramètres et journaux réglables
+- [x] Script de vol `crazyflie/vol.py` (cflib) : décollage, trajectoire, atterrissage, arrêt d'urgence
+- [ ] Acheter : Crazyflie 2.1+, Flow deck v2, Crazyradio 2.0 (~350 €)
+- [ ] Premiers vols : PID de Bitcraze, puis notre contrôleur ; comparer au simulateur
+- [ ] Plus tard : drone de 450 mm avec PX4, piloté par `px4/offboard.py`
 
 ## Phase 5 — Valoriser le projet
 - Dépôt GitHub public avec ce README, les GIF et une courte vidéo du vol réel.

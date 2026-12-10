@@ -5,3 +5,8 @@ results/**/*.gif
 !results/huit/animation.gif
 results/sortie.txt
 px4/build.log
+crazyflie/crazyflie-firmware/
+crazyflie/build/
+crazyflie/app_cascade/build/
+*.o
+.*.cmd
