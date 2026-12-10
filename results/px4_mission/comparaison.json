@@ -1,0 +1,7 @@
+{
+  "scenario": "mission",
+  "px4_erreur_rms_m": 0.141706866383685,
+  "px4_erreur_max_m": 0.2594338988910532,
+  "notre_sim_erreur_rms_m": 0.029265700733113718,
+  "notre_sim_erreur_max_m": 0.05139510624653596
+}

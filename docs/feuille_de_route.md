@@ -14,11 +14,14 @@ Détails : [phase2_estimation.md](phase2_estimation.md)
 - [x] Robustesse : 2 × 40 vols de Monte-Carlo avec erreurs de modèle, tous réussis
 - [ ] Plus tard : retard du GPS, vibrations, comparaison avec un régulateur LQR ou une commande géométrique
 
-## Phase 3 — Simulation avec le vrai logiciel de vol
-- Installer **PX4 SITL + Gazebo** : le vrai code PX4 tourne sur le PC avec un drone simulé.
-- Piloter ce drone depuis Python avec **MAVSDK** (mode « offboard ») en réutilisant
-  `drone/trajectory.py` : c'est exactement le code qui pilotera le drone réel.
-- Option : ROS 2 si tu vises la robotique.
+## Phase 3 — Simulation avec le vrai logiciel de vol (fait)
+Détails : [phase3_px4.md](phase3_px4.md)
+- [x] PX4 v1.18 SITL + Gazebo Harmonic dans Docker (Ubuntu 24.04), sans rien installer sur le PC
+- [x] `px4/offboard.py` : connexion MAVLink, décollage, trajectoires en offboard, atterrissage, comparaison
+- [x] Vols stationnaire, huit et carré réussis ; l'anticipation divise l'erreur de PX4 par 6
+- [ ] Aligner notre modèle sur le x500 (masse, inertie, poussée) et comparer à paramètres égaux
+- [ ] Régler les gains de PX4 (MPC_XY_P, MPC_XY_VEL_P_ACC…) et mesurer le gain
+- [ ] Option : ROS 2 si tu vises la robotique
 
 ## Phase 4 — Drone réel
 Voir [materiel.md](materiel.md). Deux options, à choisir selon le but :

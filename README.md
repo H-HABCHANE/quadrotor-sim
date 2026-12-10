@@ -2,7 +2,8 @@
 
 Simulateur de quadricoptère écrit de zéro en Python : modèle physique 6 degrés de liberté,
 commande en cascade de même architecture que les autopilotes PX4 / ArduPilot, capteurs
-bruités et filtre de Kalman (ESKF), tests de robustesse, visualisation 3D. Le projet ira
+bruités et filtre de Kalman (ESKF), tests de robustesse, visualisation 3D. Les mêmes
+trajectoires pilotent ensuite le vrai logiciel de vol PX4 dans Gazebo. Le projet ira
 jusqu'au drone réel
 (voir [feuille de route](docs/feuille_de_route.md) et [guide matériel](docs/materiel.md)).
 
@@ -37,6 +38,7 @@ python -m pytest -q            # 19 tests
 | `drone/plots.py` | Courbes, vue 3D, animation GIF |
 | `main.py` | Scénarios prêts à lancer |
 | `robustesse.py` | Vols de Monte-Carlo avec erreurs de modèle |
+| `px4/` | PX4 v1.18 + Gazebo dans Docker, pilotage offboard avec MAVSDK (`offboard.py`) |
 | `tests/` | Tests du modèle, du mixeur et du vol en boucle fermée |
 
 ## Modèle physique
@@ -143,6 +145,37 @@ utilise un drone différent (masse ±20 %, inertie ±20 %, poussée ±10 %, un m
 
 ![robustesse](results/robustesse_gps/robustesse.png)
 
+## Phase 3 : le vrai logiciel de vol PX4
+
+Détails : [docs/phase3_px4.md](docs/phase3_px4.md).
+
+PX4 v1.18 tourne en SITL avec Gazebo Harmonic (drone x500) dans un conteneur Docker.
+`px4/offboard.py` le pilote en MAVLink avec **les mêmes trajectoires** que le simulateur
+(position + vitesse + accélération voulues, à 50 Hz). C'est le code qui servira sur le drone réel.
+
+```bash
+./px4/lancer_px4.sh --headless     # terminal 1 : PX4 + Gazebo
+python px4/offboard.py huit        # terminal 2 : décollage PX4, huit en offboard, atterrissage
+```
+
+| Trajectoire | Notre simulateur | PX4 + Gazebo (x500, réglages par défaut) |
+|---|---|---|
+| Stationnaire | 0 cm | 5,2 cm RMS |
+| Huit 4 m × 2 m | 4,7 cm RMS | 25,9 cm RMS |
+| Huit, position seule (sans anticipation) | — | 158 cm RMS |
+| Carré de 3 m avec lacet | 2,9 cm RMS | 14,2 cm RMS |
+
+![px4 huit](results/px4_huit/comparaison.png)
+
+- **L'anticipation compte aussi pour PX4 :** sans la vitesse et l'accélération voulues,
+  l'erreur sur le huit est multipliée par 6.
+- **Pourquoi PX4 est moins précis ici :**
+  - ses gains par défaut sont prudents, choisis pour tous les drones ;
+  - le x500 pèse environ 2 kg, contre 1 kg pour notre modèle ;
+  - il estime sa position avec un GPS simulé, alors que notre simulateur utilise ici l'état exact.
+
+  La prochaine étape est d'aligner les deux : mêmes paramètres physiques et mêmes capteurs.
+
 ## Suite
 
-Voir [docs/feuille_de_route.md](docs/feuille_de_route.md) : simulation PX4 + Gazebo, puis drone réel.
+Voir [docs/feuille_de_route.md](docs/feuille_de_route.md) : drone réel.

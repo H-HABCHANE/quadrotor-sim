@@ -17,7 +17,8 @@ RUN bash /px4/Tools/setup/ubuntu.sh --no-nuttx && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /px4
 # compilation à l'avance, pour que le lancement soit immédiat
-RUN DONT_RUN=1 make px4_sitl gz_x500
+# (seulement « make px4_sitl » : avec la cible gz_x500, PX4 démarre et l'étape ne se termine jamais)
+RUN make px4_sitl
 
 EXPOSE 14540/udp 14550/udp
 CMD ["bash"]

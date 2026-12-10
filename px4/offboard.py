@@ -4,7 +4,7 @@ Ce code est celui qui pilotera le drone réel : seule l'adresse de connexion cha
 
 Prérequis : PX4 lancé avec ./lancer_px4.sh (dans un autre terminal).
 
-    python px4/offboard.py huit          # ou : mission, decollage
+    python px4/offboard.py huit          # ou : stationnaire, mission
     python px4/offboard.py huit --url udpin://0.0.0.0:14540
 
 Repères : notre monde est (x avant, y gauche, z haut) ; PX4 utilise NED (Nord, Est, Bas).
@@ -24,10 +24,26 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from mavsdk_grpc import System  # noqa: E402   (API classique de MAVSDK-Python : pip install mavsdk-grpc)
 from mavsdk_grpc.offboard import AccelerationNed, OffboardError, PositionNedYaw, VelocityNedYaw  # noqa: E402
 
-from main import scenarios  # noqa: E402
 from drone import QuadParams, Quadrotor  # noqa: E402
+from drone.trajectory import Figure8, Hover, Sequence, Waypoints  # noqa: E402
 
 RATE_HZ = 50
+H = 1.5
+
+
+def scenarios():
+    """Trajectoires lancées depuis le vol stationnaire à 1,5 m. Le décollage est laissé à PX4,
+    qui a ses propres sécurités au sol (détection d'atterrissage, montée progressive)."""
+    return {
+        "stationnaire": dict(desc="Vol stationnaire à 1,5 m", traj=Hover([0, 0, H]), t_end=10, t_metric=2),
+        "huit": dict(desc="Deux tours de huit (4 m × 2 m, 8 s par tour)",
+                     traj=Sequence([(0, Hover([0, 0, H])), (2, Figure8([0, 0, H], ax=2.0, ay=1.0, period=8.0, t0=2))]),
+                     t_end=20, t_metric=4),
+        "mission": dict(desc="Carré de 3 m avec lacet vers chaque point",
+                        traj=Waypoints([(0, 0, H, 0), (3, 0, H, 0), (3, 3, H, np.pi / 2), (0, 3, H, np.pi),
+                                        (0, 0, H, 3 * np.pi / 2)], seg_time=3.0, hold=1.0, t0=1.0),
+                        t_end=19, t_metric=0),
+    }
 
 
 def to_ned(v):
@@ -66,9 +82,8 @@ async def record_attitude(drone, log, t0):
         log["euler"].append([e.roll_deg, -e.pitch_deg, -e.yaw_deg])
 
 
-async def fly(name, url):
-    quad = Quadrotor(QuadParams())
-    sc = scenarios(quad)[name]
+async def fly(name, url, feedforward=True):
+    sc = scenarios()[name]
     traj, t_end = sc["traj"], sc["t_end"]
 
     drone = System()
@@ -80,15 +95,31 @@ async def fly(name, url):
     t0 = [time.monotonic()]
     rec = [asyncio.ensure_future(record(drone, log, t0)), asyncio.ensure_future(record_attitude(drone, log, t0))]
 
+    offset = np.zeros(3)      # les trajectoires sont relatives au point où commence le vol offboard
+
     def setpoint(t):
         r = traj(t)
-        p, v, a = to_ned(r.p), to_ned(r.v), to_ned(r.a)
+        p, v, a = to_ned(r.p + offset), to_ned(r.v), to_ned(r.a)
+        if not feedforward:                  # position seule : PX4 doit tout corriger après coup
+            v = a = np.full(3, np.nan)
         yaw = -np.degrees(r.yaw)
         return (PositionNedYaw(*p, yaw), VelocityNedYaw(*v, yaw), AccelerationNed(*a)), r
 
-    print("Armement et passage en mode offboard ...")
-    await drone.offboard.set_position_velocity_acceleration_ned(*setpoint(0.0)[0])
+    print(f"Armement et décollage PX4 jusqu'à {H} m ...")
+    await drone.action.set_takeoff_altitude(H)
     await drone.action.arm()
+    await drone.action.takeoff()
+    async for pv in drone.telemetry.position_velocity_ned():
+        if -pv.position.down_m > H - 0.1 and abs(pv.velocity.down_m_s) < 0.1:
+            break
+    await asyncio.sleep(3)                   # laisser le drone se stabiliser
+    print("Passage en mode offboard ...")
+    async for pv in drone.telemetry.position_velocity_ned():
+        here = from_ned([pv.position.north_m, pv.position.east_m, pv.position.down_m])
+        offset[:] = here - traj(0.0).p
+        offset[2] = 0.0       # l'altitude reste absolue (par rapport au point de départ du drone)
+        break
+    await drone.offboard.set_position_velocity_acceleration_ned(*setpoint(0.0)[0])
     try:
         await drone.offboard.start()
     except OffboardError as err:
@@ -115,7 +146,9 @@ async def fly(name, url):
     for task in rec:
         task.cancel()
     print("  posé et désarmé")
-    return {k: np.array(v) for k, v in log.items()}, sc
+    out = {k: np.array(v) for k, v in log.items()}
+    out["p"] = out["p"] - offset            # on revient dans le repère de la trajectoire
+    return out, sc
 
 
 def compare(log, sc, name):
@@ -134,7 +167,7 @@ def compare(log, sc, name):
 
     params = QuadParams()
     quad = Quadrotor(params)
-    sim = simulate(quad, CascadeController(params), sc["traj"], sc["t_end"], x0=sc["x0"], f_ext=sc.get("f_ext"))
+    sim = simulate(quad, CascadeController(params), sc["traj"], sc["t_end"], x0=quad.initial_state((0, 0, H)))
     err_sim = np.linalg.norm(sim["p"] - sim["p_ref"], axis=1)
 
     k = t >= sc["t_metric"]
@@ -178,12 +211,14 @@ def compare(log, sc, name):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("scenario", choices=["decollage", "huit", "mission"])
+    ap.add_argument("scenario", choices=list(scenarios()))
     ap.add_argument("--url", default="udpin://0.0.0.0:14540", help="adresse MAVLink du drone")
+    ap.add_argument("--sans-anticipation", action="store_true",
+                    help="n'envoyer que la position (pas la vitesse ni l'accélération voulues)")
     args = ap.parse_args()
-    out = asyncio.run(fly(args.scenario, args.url))
+    out = asyncio.run(fly(args.scenario, args.url, not args.sans_anticipation))
     if out:
-        compare(*out, args.scenario)
+        compare(*out, args.scenario + ("_sans_anticipation" if args.sans_anticipation else ""))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,7 @@
+{
+  "scenario": "huit_sans_anticipation",
+  "px4_erreur_rms_m": 1.5833076722329789,
+  "px4_erreur_max_m": 2.4148164419814737,
+  "notre_sim_erreur_rms_m": 0.04663231819421088,
+  "notre_sim_erreur_max_m": 0.06806840708371384
+}

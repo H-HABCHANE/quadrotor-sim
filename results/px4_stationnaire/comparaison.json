@@ -1,0 +1,7 @@
+{
+  "scenario": "stationnaire",
+  "px4_erreur_rms_m": 0.05232962311387695,
+  "px4_erreur_max_m": 0.15491353888051285,
+  "notre_sim_erreur_rms_m": 0.0,
+  "notre_sim_erreur_max_m": 0.0
+}
