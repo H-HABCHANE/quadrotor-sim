@@ -1,5 +1,7 @@
 # Projet drone — du modèle physique au vol réel
 
+*[English version](README.en.md)*
+
 Simulateur de quadricoptère écrit de zéro en Python : modèle physique 6 degrés de liberté,
 commande en cascade de même architecture que les autopilotes PX4 / ArduPilot, capteurs
 bruités et filtre de Kalman (ESKF), tests de robustesse, visualisation 3D. Les mêmes

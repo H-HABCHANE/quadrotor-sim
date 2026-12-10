@@ -35,7 +35,8 @@ Détails : [phase4_crazyflie.md](phase4_crazyflie.md)
 - [ ] Plus tard : drone de 450 mm avec PX4, piloté par `px4/offboard.py`
 
 ## Phase 5 — Valoriser le projet
-- Dépôt GitHub public avec ce README, les GIF et une courte vidéo du vol réel.
-- Une page « résultats » : comparaison simulation / vol réel sur la même trajectoire.
-- Une ligne sur le CV : « Conception d'un simulateur de quadricoptère et d'une commande en
-  cascade (Python), validation sur PX4/Gazebo puis en vol réel. »
+- [x] Dépôt GitHub public, README en français et en anglais, GIF et graphes
+- [x] Fiche projet + préparation d'entretien (pitchs, questions techniques, limites) — hors dépôt, en PDF
+- [x] Blocs CV prêts (version longue et courte) et texte de post LinkedIn
+- [ ] Description et sujets du dépôt sur GitHub (About), épingler sur le profil
+- [ ] Vidéo du premier vol réel et comparaison simulation / vol réel sur la même trajectoire
