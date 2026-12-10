@@ -1,0 +1,9 @@
+{
+  "description": "Vol stationnaire avec rafale de vent de 3 N selon x entre 3 s et 8 s — capteurs mocap + ESKF",
+  "erreur_rms_m": 0.18459815734896853,
+  "erreur_max_m": 0.4026427937060933,
+  "erreur_finale_m": 0.0204993127681487,
+  "inclinaison_max_deg": 22.607128071188583,
+  "moteurs_max_pct": 60.32480065124854,
+  "erreur_estimation_rms_m": 0.002067788454867251
+}

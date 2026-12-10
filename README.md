@@ -1,0 +1,148 @@
+# Projet drone — du modèle physique au vol réel
+
+Simulateur de quadricoptère écrit de zéro en Python : modèle physique 6 degrés de liberté,
+commande en cascade de même architecture que les autopilotes PX4 / ArduPilot, capteurs
+bruités et filtre de Kalman (ESKF), tests de robustesse, visualisation 3D. Le projet ira
+jusqu'au drone réel
+(voir [feuille de route](docs/feuille_de_route.md) et [guide matériel](docs/materiel.md)).
+
+![huit](results/huit/animation.gif)
+
+## Lancer
+
+```bash
+pip install -r requirements.txt
+python main.py tous            # tous les scénarios -> results/<scenario>/
+python main.py huit --anim     # un scénario + animation GIF
+python main.py vent --show     # ouvre les graphes à l'écran
+python main.py huit --capteurs gps   # vol avec capteurs bruités + ESKF (ou --capteurs mocap)
+python main.py filtres         # compare ESKF, Mahony et gyro seul
+python robustesse.py -n 40     # 40 vols avec un drone réel différent du modèle
+python -m pytest -q            # 19 tests
+```
+
+## Structure
+
+| Fichier | Rôle |
+|---|---|
+| `drone/params.py` | Paramètres physiques (masse, inertie, moteurs) et matrice d'allocation |
+| `drone/rotations.py` | Quaternions, matrices de rotation, angles d'Euler |
+| `drone/dynamics.py` | Équations du mouvement, intégration Runge-Kutta 4, contact avec le sol |
+| `drone/mixer.py` | Poussée + couples → vitesses des 4 moteurs, gestion des saturations |
+| `drone/controller.py` | Commande en cascade position → vitesse → attitude → vitesse angulaire |
+| `drone/trajectory.py` | Point fixe, segments à secousse minimale, missions, huit |
+| `drone/sensors.py` | Capteurs simulés : IMU biaisée, baromètre, boussole, GPS ou capture de mouvement |
+| `drone/estimation.py` | Filtre de Kalman ESKF 15 états, filtre complémentaire de Mahony |
+| `drone/simulator.py` | Boucle de simulation (physique 1 kHz, contrôleur 500 Hz) et métriques |
+| `drone/plots.py` | Courbes, vue 3D, animation GIF |
+| `main.py` | Scénarios prêts à lancer |
+| `robustesse.py` | Vols de Monte-Carlo avec erreurs de modèle |
+| `tests/` | Tests du modèle, du mixeur et du vol en boucle fermée |
+
+## Modèle physique
+
+État : position **p**, vitesse **v** (repère monde, z vers le haut), quaternion **q**,
+vitesse angulaire **ω** (repère corps), vitesses des moteurs **Ω**.
+
+```
+ṗ = v
+m v̇ = R(q)·[0, 0, T] − m g e_z − k_d v + F_vent
+q̇ = ½ q ⊗ [0, ω]
+J ω̇ = τ − ω × J ω
+Ω̇ = (Ω_cmd − Ω) / τ_m              moteurs du premier ordre (τ_m = 20 ms)
+[T, τx, τy, τz] = A · (k_f Ω²)       A : matrice d'allocation du quadricoptère en X
+```
+
+Drone de référence : 1 kg, bras de 22,5 cm (châssis de classe 450 mm), rapport
+poussée/poids ≈ 3,3. Les quaternions évitent le blocage de cardan des angles d'Euler.
+
+## Commande
+
+```
+consigne (p, v, a, lacet)
+   │
+   ▼  P                     PI + anticipation           géométrie
+position ──► vitesse voulue ──► accélération voulue ──► poussée T + attitude voulue
+                                                               │
+                         P                    PID              ▼
+              attitude ──► vitesse angulaire ──► couples τ ──► mixeur ──► moteurs
+```
+
+- Chaque boucle est environ 3 fois plus rapide que celle qui l'entoure. On peut donc
+  les régler une par une, de l'intérieur vers l'extérieur.
+- **Anticipation (feedforward)** : la trajectoire fournit aussi la vitesse et l'accélération
+  voulues. Sur le huit, l'erreur de suivi passe de 1,09 m RMS (correction seule) à ~5 cm RMS.
+- **Mixeur avec priorités** : si les moteurs saturent, on sacrifie d'abord la poussée,
+  puis le lacet, et seulement en dernier le roulis/tangage, qui empêchent le drone de se retourner.
+- **Limites** : inclinaison max 35°, vitesse max 5 m/s, terme intégral borné.
+
+## Résultats
+
+| Scénario | Ce qu'il montre | Résultat |
+|---|---|---|
+| `decollage` | décollage depuis le sol jusqu'à 1,5 m | erreur finale < 1 mm |
+| `echelon` | saut brutal de consigne de 2,3 m + lacet de 45° | stabilisé en ~3 s, sans dépassement |
+| `vent` | rafale de 3 N (30 % du poids) pendant 5 s | écart max ≈ 40 cm, compensé par l'intégrale |
+| `huit` | deux tours d'un huit de 4 m × 2 m à ~1,6 m/s | erreur de suivi ≈ 5 cm RMS |
+| `mission` | carré de 3 m, lacet vers chaque point, atterrissage | erreur max ≈ 5 cm |
+
+Les valeurs exactes sont dans `results/<scenario>/metriques.json`.
+
+![vent](results/vent/courbes.png)
+
+### Compromis de réglage (gain intégral de la boucle de vitesse)
+
+| Ki | Écart max sous rafale | Retour après rafale | Fin d'un échelon brutal |
+|---|---|---|---|
+| 1,5 | 48 cm | lent (~3 s de constante de temps) | rapide |
+| 3 (choisi) | 40 cm | rapide | traîne de quelques cm |
+| 6 | 31 cm | très rapide | traîne plus longue |
+
+Un Ki élevé compense mieux le vent mais crée une traîne après les grands déplacements.
+Intégrer seulement les petites erreurs (anti-emballement conditionnel) a été essayé : c'est
+pire, car sous un vent constant l'erreur ne devient jamais assez petite pour que l'intégrale
+démarre. En pratique, les trajectoires lisses (scénarios `huit`, `mission`) évitent le problème.
+
+## Phase 2 : le drone ne connaît que ses capteurs
+
+Détails et équations : [docs/phase2_estimation.md](docs/phase2_estimation.md).
+
+Le contrôleur vole uniquement avec l'état estimé par un **ESKF** (filtre de Kalman étendu à
+état d'erreur, comme l'EKF2 de PX4). Ce filtre fusionne une IMU biaisée à 500 Hz avec un
+baromètre, une boussole et un GPS ou une capture de mouvement.
+
+**Estimateurs d'attitude, sur les mêmes mesures** (stationnaire puis huit, `python main.py filtres`) :
+
+| Méthode | Erreur d'attitude RMS |
+|---|---|
+| Gyromètre seul | 13,9° (dérive sans fin à cause du biais) |
+| Filtre complémentaire de Mahony | 6,4° (trompé par l'accélération dans les virages) |
+| **ESKF** | **0,65°** (il estime aussi les biais de l'IMU) |
+
+![filtres](results/filtres/comparaison_filtres.png)
+
+**Vol en boucle fermée sur estimation :**
+
+| Huit de 4 m × 2 m | Erreur de suivi RMS | Erreur d'estimation RMS |
+|---|---|---|
+| État exact (phase 1) | 4,5 cm | — |
+| Capture de mouvement + ESKF | 4,2 cm | 0,2 cm |
+| GPS + ESKF | 10,9 cm | 10,0 cm |
+
+Avec le GPS, l'erreur vient presque entièrement de l'estimation : pour mieux faire, il faut
+un meilleur capteur (GPS RTK, capture de mouvement), pas un meilleur contrôleur.
+
+**Robustesse** (`robustesse.py`) : le contrôleur garde les paramètres nominaux, et chaque vol
+utilise un drone différent (masse ±20 %, inertie ±20 %, poussée ±10 %, un moteur jusqu'à
+15 % plus faible, moteurs plus lents, rafale de 1 à 3 N).
+
+| Capteurs | Vols réussis | Erreur RMS médiane | Pire erreur max |
+|---|---|---|---|
+| GPS + ESKF | 40/40 | 15,7 cm | 45 cm |
+| Capture de mouvement + ESKF | 40/40 | 12,6 cm | 40 cm |
+
+![robustesse](results/robustesse_gps/robustesse.png)
+
+## Suite
+
+Voir [docs/feuille_de_route.md](docs/feuille_de_route.md) : simulation PX4 + Gazebo, puis drone réel.

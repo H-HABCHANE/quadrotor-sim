@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+*.npz
+results/**/*.gif
+!results/huit/animation.gif
+results/sortie.txt
+px4/build.log

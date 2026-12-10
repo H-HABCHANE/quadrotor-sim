@@ -1,0 +1,9 @@
+{
+  "description": "Décollage puis deux tours de huit (4 m × 2 m, 8 s par tour) — capteurs mocap + ESKF",
+  "erreur_rms_m": 0.041906886069096594,
+  "erreur_max_m": 0.06114768895576639,
+  "erreur_finale_m": 0.04086101321313117,
+  "inclinaison_max_deg": 17.62539165418746,
+  "moteurs_max_pct": 56.98557637717474,
+  "erreur_estimation_rms_m": 0.001961490475648985
+}

@@ -1,0 +1,9 @@
+{
+  "description": "Décollage puis deux tours de huit (4 m × 2 m, 8 s par tour) — capteurs gps + ESKF",
+  "erreur_rms_m": 0.10938623997185004,
+  "erreur_max_m": 0.21173834059768407,
+  "erreur_finale_m": 0.03892317764166382,
+  "inclinaison_max_deg": 18.19381249250288,
+  "moteurs_max_pct": 57.897988952349614,
+  "erreur_estimation_rms_m": 0.10038328219377717
+}

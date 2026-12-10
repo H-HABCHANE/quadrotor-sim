@@ -1,0 +1,8 @@
+{
+  "description": "Décollage puis deux tours de huit (4 m × 2 m, 8 s par tour)",
+  "erreur_rms_m": 0.044964043065930874,
+  "erreur_max_m": 0.0680781273093379,
+  "erreur_finale_m": 0.043677781019833946,
+  "inclinaison_max_deg": 17.774703388283385,
+  "moteurs_max_pct": 56.88605399862391
+}

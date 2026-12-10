@@ -1,0 +1,8 @@
+{
+  "description": "Décollage depuis le sol jusqu'à 1,5 m, puis vol stationnaire",
+  "erreur_rms_m": 0.00015459767365491256,
+  "erreur_max_m": 0.00029384117689357225,
+  "erreur_finale_m": 3.142240944242758e-05,
+  "inclinaison_max_deg": 0.0,
+  "moteurs_max_pct": 55.02598827341909
+}

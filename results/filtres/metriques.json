@@ -1,0 +1,12 @@
+{
+  "description": "Comparaison des estimateurs d'attitude : stationnaire 3 s puis huit",
+  "erreur_rms_m": 0.04058829937182105,
+  "erreur_max_m": 0.06806840708371403,
+  "erreur_finale_m": 0.04885566461356877,
+  "inclinaison_max_deg": 17.77515292958028,
+  "moteurs_max_pct": 56.88565458313205,
+  "attitude_rms_deg_ESKF": 0.647611704642298,
+  "attitude_rms_deg_Mahony": 6.407434453656396,
+  "attitude_rms_deg_gyro_seul": 13.875530522262064,
+  "position_rms_m_ESKF": 0.11812025775541901
+}

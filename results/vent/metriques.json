@@ -1,0 +1,8 @@
+{
+  "description": "Vol stationnaire avec rafale de vent de 3 N selon x entre 3 s et 8 s",
+  "erreur_rms_m": 0.1820765599031677,
+  "erreur_max_m": 0.3964838697683976,
+  "erreur_finale_m": 0.02186365054074822,
+  "inclinaison_max_deg": 22.818355841409698,
+  "moteurs_max_pct": 57.50930576087075
+}

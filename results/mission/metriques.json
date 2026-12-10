@@ -1,0 +1,8 @@
+{
+  "description": "Mission : décollage, carré de 3 m avec lacet vers chaque point, atterrissage",
+  "erreur_rms_m": 0.02373894914361191,
+  "erreur_max_m": 0.051392078763561305,
+  "erreur_finale_m": 0.00026291955509350325,
+  "inclinaison_max_deg": 13.5697206533206,
+  "moteurs_max_pct": 58.568610442497565
+}
