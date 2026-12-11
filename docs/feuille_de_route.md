@@ -40,3 +40,10 @@ Détails : [phase4_crazyflie.md](phase4_crazyflie.md)
 - [x] Blocs CV prêts (version longue et courte) et texte de post LinkedIn
 - [ ] Description et sujets du dépôt sur GitHub (About), épingler sur le profil
 - [ ] Vidéo du premier vol réel et comparaison simulation / vol réel sur la même trajectoire
+
+## Phase 6 — Filtre équivariant (fait)
+- [x] EqF sur SE₂(3) avec biais de l'IMU, trois symétries (produit direct à droite, à gauche, fibré tangent « TG »)
+- [x] Linéarisation vérifiée numériquement, 11 tests
+- [x] Banc d'essai commun avec l'ESKF : Monte-Carlo, alignement en mouvement sans compas
+- [ ] Symétrie TG avec erreur à gauche, terre ronde en rotation, données réelles
+

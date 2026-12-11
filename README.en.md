@@ -25,7 +25,8 @@ ported to **C** and compiled into the firmware of a **Crazyflie 2.1+** nano-dron
 | PX4 v1.18 + Gazebo (x500), figure eight, with / without feedforward | 25.9 / 158 cm RMS |
 | C controller vs Python controller (2000 random states) | max relative difference 2·10⁻⁶ (float32) |
 | Simulated Crazyflie flown by the C code, simulated Flow deck | 4.6 cm RMS |
-| Automated tests | 25 (pytest) |
+| Equivariant filter (EqF on SE₂(3), 3 symmetries) vs ESKF, same measurements, no compass, 90° initial heading error | converged flights: **left-error EqF 15/16**, ESKF 12/16, TG EqF 11/16, right-error EqF 3/16 ([details](docs/phase6_eqf.md)) |
+| Automated tests | 36 (pytest) |
 
 ## Run it
 

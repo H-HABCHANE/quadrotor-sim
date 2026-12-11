@@ -1,0 +1,180 @@
+{
+  "nominal": {
+    "ESKF": {
+      "attitude_rms_deg": 0.6598216658715056,
+      "position_rms_m": 0.08645266922944367,
+      "biais_gyro_final_deg_s": 0.024625707170920906,
+      "nees_moyen_par_dimension": 0.7703582952297615
+    },
+    "EqF-DP": {
+      "attitude_rms_deg": 0.6423074437640578,
+      "position_rms_m": 0.08647081158039907,
+      "biais_gyro_final_deg_s": 0.024563425011809414,
+      "nees_moyen_par_dimension": 0.7606989238726857
+    },
+    "EqF-TG": {
+      "attitude_rms_deg": 0.6823852615194278,
+      "position_rms_m": 0.09605028862526284,
+      "biais_gyro_final_deg_s": 0.024668064939322255,
+      "nees_moyen_par_dimension": 1.0503144375443694
+    },
+    "EqF-G": {
+      "attitude_rms_deg": 0.6608380492301665,
+      "position_rms_m": 0.0865104783057193,
+      "biais_gyro_final_deg_s": 0.024626551205340245,
+      "nees_moyen_par_dimension": 0.7712046293483815
+    }
+  },
+  "alignement": {
+    "30": {
+      "ESKF": {
+        "attitude_finale_mediane_deg": 0.7983358306337223,
+        "vols_convergés": 16,
+        "vols": 16,
+        "temps_convergence_median_s": 10.15,
+        "nees_moyen_par_dimension": 0.8461595585939097
+      },
+      "EqF-DP": {
+        "attitude_finale_mediane_deg": 0.7626815988944664,
+        "vols_convergés": 15,
+        "vols": 16,
+        "temps_convergence_median_s": 9.95,
+        "nees_moyen_par_dimension": 4.553615909754531
+      },
+      "EqF-TG": {
+        "attitude_finale_mediane_deg": 0.8861595270977584,
+        "vols_convergés": 16,
+        "vols": 16,
+        "temps_convergence_median_s": 8.5,
+        "nees_moyen_par_dimension": 1.3808593608304771
+      },
+      "EqF-G": {
+        "attitude_finale_mediane_deg": 0.7444404094317656,
+        "vols_convergés": 16,
+        "vols": 16,
+        "temps_convergence_median_s": 8.8,
+        "nees_moyen_par_dimension": 0.8494858347500094
+      }
+    },
+    "60": {
+      "ESKF": {
+        "attitude_finale_mediane_deg": 0.9172467726626983,
+        "vols_convergés": 15,
+        "vols": 16,
+        "temps_convergence_median_s": 11.29,
+        "nees_moyen_par_dimension": 91.9025539158875
+      },
+      "EqF-DP": {
+        "attitude_finale_mediane_deg": 1.5136687581740396,
+        "vols_convergés": 11,
+        "vols": 16,
+        "temps_convergence_median_s": 16.35,
+        "nees_moyen_par_dimension": 178.36043936530217
+      },
+      "EqF-TG": {
+        "attitude_finale_mediane_deg": 0.7976951004905497,
+        "vols_convergés": 13,
+        "vols": 16,
+        "temps_convergence_median_s": 13.05,
+        "nees_moyen_par_dimension": 8.721076466840508
+      },
+      "EqF-G": {
+        "attitude_finale_mediane_deg": 0.8221441504658507,
+        "vols_convergés": 15,
+        "vols": 16,
+        "temps_convergence_median_s": 11.7,
+        "nees_moyen_par_dimension": 120.29180538714105
+      }
+    },
+    "90": {
+      "ESKF": {
+        "attitude_finale_mediane_deg": 1.1050144843902032,
+        "vols_convergés": 12,
+        "vols": 16,
+        "temps_convergence_median_s": 15.3,
+        "nees_moyen_par_dimension": 9.020108506289446
+      },
+      "EqF-DP": {
+        "attitude_finale_mediane_deg": 3.617516672954217,
+        "vols_convergés": 3,
+        "vols": 16,
+        "temps_convergence_median_s": Infinity,
+        "nees_moyen_par_dimension": 1098.536345787503
+      },
+      "EqF-TG": {
+        "attitude_finale_mediane_deg": 1.396948004807165,
+        "vols_convergés": 11,
+        "vols": 16,
+        "temps_convergence_median_s": 25.25,
+        "nees_moyen_par_dimension": 118.24446250905352
+      },
+      "EqF-G": {
+        "attitude_finale_mediane_deg": 0.9073712710418564,
+        "vols_convergés": 15,
+        "vols": 16,
+        "temps_convergence_median_s": 14.745000000000001,
+        "nees_moyen_par_dimension": 64.30036458063543
+      }
+    },
+    "135": {
+      "ESKF": {
+        "attitude_finale_mediane_deg": 3.830681325459202,
+        "vols_convergés": 3,
+        "vols": 16,
+        "temps_convergence_median_s": Infinity,
+        "nees_moyen_par_dimension": 39934.49066129649
+      },
+      "EqF-DP": {
+        "attitude_finale_mediane_deg": 8.270311082711046,
+        "vols_convergés": 2,
+        "vols": 16,
+        "temps_convergence_median_s": Infinity,
+        "nees_moyen_par_dimension": 17008.938996903766
+      },
+      "EqF-TG": {
+        "attitude_finale_mediane_deg": 8.207017914840712,
+        "vols_convergés": 2,
+        "vols": 16,
+        "temps_convergence_median_s": Infinity,
+        "nees_moyen_par_dimension": 30672.652506298444
+      },
+      "EqF-G": {
+        "attitude_finale_mediane_deg": 2.4418979017527747,
+        "vols_convergés": 6,
+        "vols": 16,
+        "temps_convergence_median_s": Infinity,
+        "nees_moyen_par_dimension": 169.48345635768666
+      }
+    },
+    "170": {
+      "ESKF": {
+        "attitude_finale_mediane_deg": 4.581262284361257,
+        "vols_convergés": 2,
+        "vols": 16,
+        "temps_convergence_median_s": Infinity,
+        "nees_moyen_par_dimension": 33771.416897302086
+      },
+      "EqF-DP": {
+        "attitude_finale_mediane_deg": 14.86977666571778,
+        "vols_convergés": 0,
+        "vols": 16,
+        "temps_convergence_median_s": Infinity,
+        "nees_moyen_par_dimension": 3186.96711738639
+      },
+      "EqF-TG": {
+        "attitude_finale_mediane_deg": 12.495892612745012,
+        "vols_convergés": 0,
+        "vols": 16,
+        "temps_convergence_median_s": Infinity,
+        "nees_moyen_par_dimension": 2976.2993563067134
+      },
+      "EqF-G": {
+        "attitude_finale_mediane_deg": 4.917376729943664,
+        "vols_convergés": 4,
+        "vols": 16,
+        "temps_convergence_median_s": Infinity,
+        "nees_moyen_par_dimension": 520.9761027731726
+      }
+    }
+  }
+}

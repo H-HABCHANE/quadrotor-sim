@@ -21,7 +21,7 @@ python main.py vent --show     # ouvre les graphes à l'écran
 python main.py huit --capteurs gps   # vol avec capteurs bruités + ESKF (ou --capteurs mocap)
 python main.py filtres         # compare ESKF, Mahony et gyro seul
 python robustesse.py -n 40     # 40 vols avec un drone réel différent du modèle
-python -m pytest -q            # 25 tests
+python -m pytest -q            # 36 tests
 ```
 
 ## Galerie
@@ -44,10 +44,12 @@ python -m pytest -q            # 25 tests
 | `drone/trajectory.py` | Point fixe, segments à secousse minimale, missions, huit |
 | `drone/sensors.py` | Capteurs simulés : IMU biaisée, baromètre, boussole, GPS ou capture de mouvement |
 | `drone/estimation.py` | Filtre de Kalman ESKF 15 états, filtre complémentaire de Mahony |
+| `drone/equivariant.py` | Filtre équivariant (EqF) sur SE₂(3), trois symétries au choix |
 | `drone/simulator.py` | Boucle de simulation (physique 1 kHz, contrôleur 500 Hz) et métriques |
 | `drone/plots.py` | Courbes, vue 3D, animation GIF |
 | `main.py` | Scénarios prêts à lancer |
 | `robustesse.py` | Vols de Monte-Carlo avec erreurs de modèle |
+| `comparaison_eqf.py` | Banc d'essai commun ESKF / EqF (Monte-Carlo, alignement sans compas) |
 | `px4/` | PX4 v1.18 + Gazebo dans Docker, pilotage offboard avec MAVSDK (`offboard.py`) |
 | `crazyflie/` | Contrôleur en C pour le firmware du Crazyflie, test SIL, compilation, script de vol |
 | `tests/` | Tests du modèle, du mixeur et du vol en boucle fermée |
@@ -213,6 +215,24 @@ python -m crazyflie.vol huit --controleur pid            # même vol avec le PID
 ```
 
 Le vol réel est la prochaine étape : il attend le matériel.
+
+## Phase 6 : filtre équivariant (EqF) contre ESKF
+
+Détails, équations et vérifications : [docs/phase6_eqf.md](docs/phase6_eqf.md).
+
+Le filtre équivariant représente l'erreur de navigation comme une erreur de **groupe** sur les
+poses étendues SE₂(3) = (R, v, p), et non comme des écarts additifs. Trois symétries sont
+implémentées (`drone/equivariant.py`) et comparées à l'ESKF **sur exactement les mêmes
+mesures** (`python comparaison_eqf.py`, 16 vols simulés de 30 s) :
+
+- **initialisation nominale** : les quatre filtres sont équivalents (attitude 0,64 à 0,68°) ;
+- **alignement en mouvement sans compas, erreur de cap initiale de 90°** : vols convergés sous 2°
+  sur 16 : **EqF à erreur gauche 15**, ESKF 12, EqF « TG » 11, EqF à erreur droite 3.
+
+Le choix de la symétrie compte plus que le fait d'être équivariant : avec une mesure GPS,
+l'erreur à gauche rend la mesure invariante et met les biais dans le même repère que l'erreur.
+
+![alignement](results/eqf/alignement.png)
 
 ## Suite
 
