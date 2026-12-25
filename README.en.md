@@ -4,6 +4,8 @@
 
 **[Energy study](docs/phase7_energie.md)** — A 27-case comparison of hover power and dynamic simulation, including a C++17 cross-check of the Python energy estimates from raw rotor speeds. [Results](results/energy_design.csv)
 
+**[Multidisciplinary optimization with GEMSEO and OpenMDAO](docs/phase8_mdo.md)** — Mass/endurance Pareto front with mixed variables and uncertainties. Both tools agree within 0.01 g on 23 cases, cross-checked by a grid search.
+
 A quadrotor simulator written from scratch in Python. It covers:
 
 - **6-DOF dynamics:** quaternions, RK4 integration, first-order motors.

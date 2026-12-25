@@ -11,6 +11,8 @@ est traduit en C et compilé dans le firmware d'un Crazyflie 2.1+ pour voler sur
 
 **[Bilan énergétique du huit simulé](docs/phase7_energie.md)** — Sur 27 configurations, le calcul en vol stationnaire sous-estime la consommation de 0,47 à 6,09 %. Un lecteur C++17 vérifie les bilans Python à partir des vitesses des moteurs.
 
+**[Optimisation multidisciplinaire avec GEMSEO et OpenMDAO](docs/phase8_mdo.md)** — Front masse/autonomie avec variables mixtes et incertitudes. Les deux outils donnent la même masse à moins de 0,01 g sur 23 cas, résultat contrôlé par une grille.
+
 ![huit](results/huit/animation.gif)
 
 ## Lancer
