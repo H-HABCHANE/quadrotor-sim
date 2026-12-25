@@ -15,6 +15,8 @@ est traduit en C et compilé dans le firmware d'un Crazyflie 2.1+ pour voler sur
 
 **[Prédimensionnement d'un eVTOL à voilure fixe](docs/phase9_evtol.md)** — Aile calculée par ligne portante et VLM (0,2 % d'écart avec une référence publiée), charges, centrage et masse optimisée avec OpenMDAO. L'aile devient rentable vers 8 km.
 
+**[Centrale anémométrique en C++17](docs/phase10_avionique.md)** — Modèle avionique pour simulateur d'entraînement : 12 exigences reliées à 12 tests, pannes de Pitot et de prise statique, comparateur à deux voies, mots ARINC 429. Contrôle croisé avec Python sur 5 000 points.
+
 ![huit](results/huit/animation.gif)
 
 ## Lancer
@@ -58,6 +60,7 @@ python -m pytest -q            # 36 tests
 | `comparaison_eqf.py` | Banc d'essai commun ESKF / EqF (Monte-Carlo, alignement sans compas) |
 | `px4/` | PX4 v1.18 + Gazebo dans Docker, pilotage offboard avec MAVSDK (`offboard.py`) |
 | `crazyflie/` | Contrôleur en C pour le firmware du Crazyflie, test SIL, compilation, script de vol |
+| `avionique/` | Centrale anémométrique en C++17 (CMake, CTest), pannes et ARINC 429 |
 | `tests/` | Tests du modèle, du mixeur et du vol en boucle fermée |
 
 ## Modèle physique

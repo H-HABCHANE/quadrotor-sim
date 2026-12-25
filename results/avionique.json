@@ -1,0 +1,26 @@
+{
+  "pitot_montee": {
+    "cas_vraie_kt": 250.0,
+    "cas_lue_fin_kt": 432.0,
+    "altitude_vraie_fin_ft": 20000.0,
+    "altitude_lue_fin_ft": 20000.0,
+    "alerte_vitesse_s": 9.9375,
+    "alerte_altitude_s": null
+  },
+  "pitot_draine": {
+    "cas_vraie_kt": 250.0,
+    "cas_lue_fin_kt": null,
+    "altitude_vraie_fin_ft": 10000.0,
+    "altitude_lue_fin_ft": 10000.0,
+    "alerte_vitesse_s": 5.0625,
+    "alerte_altitude_s": null
+  },
+  "statique_descente": {
+    "cas_vraie_kt": 250.0,
+    "cas_lue_fin_kt": 432.0,
+    "altitude_vraie_fin_ft": 10000.0,
+    "altitude_lue_fin_ft": 20000.0,
+    "alerte_vitesse_s": 11.75,
+    "alerte_altitude_s": 11.0
+  }
+}

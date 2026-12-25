@@ -8,6 +8,8 @@
 
 **[Fixed-wing eVTOL preliminary sizing](docs/phase9_evtol.md)** — Lifting-line and vortex-lattice wing models (within 0.2 % of a published reference), loads, balance and take-off mass optimized with OpenMDAO.
 
+**[Air data computer in C++17](docs/phase10_avionique.md)** — Avionics model for a training simulator: 12 requirements traced to 12 tests, pitot and static port failures, two-channel comparator, ARINC 429 words. Cross-checked against Python on 5,000 points.
+
 A quadrotor simulator written from scratch in Python. It covers:
 
 - **6-DOF dynamics:** quaternions, RK4 integration, first-order motors.
