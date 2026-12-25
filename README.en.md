@@ -2,6 +2,8 @@
 
 *[Version française](README.md) — detailed docs are in French in [`docs/`](docs/).*
 
+**[Energy study](docs/phase7_energie.md)** — A 27-case comparison of hover power and dynamic simulation, including a C++17 cross-check of the Python energy estimates from raw rotor speeds. [Results](results/energy_design.csv)
+
 A quadrotor simulator written from scratch in Python. It covers:
 
 - **6-DOF dynamics:** quaternions, RK4 integration, first-order motors.

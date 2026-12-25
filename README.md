@@ -9,6 +9,8 @@ trajectoires pilotent ensuite le vrai logiciel de vol PX4 dans Gazebo. Enfin, le
 est traduit en C et compilé dans le firmware d'un Crazyflie 2.1+ pour voler sur le drone réel
 (voir [feuille de route](docs/feuille_de_route.md) et [guide matériel](docs/materiel.md)).
 
+**[Bilan énergétique du huit simulé](docs/phase7_energie.md)** — Sur 27 configurations, le calcul en vol stationnaire sous-estime la consommation de 0,47 à 6,09 %. Un lecteur C++17 vérifie les bilans Python à partir des vitesses des moteurs.
+
 ![huit](results/huit/animation.gif)
 
 ## Lancer
