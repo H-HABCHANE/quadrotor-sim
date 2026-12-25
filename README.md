@@ -17,6 +17,8 @@ est traduit en C et compilé dans le firmware d'un Crazyflie 2.1+ pour voler sur
 
 **[Centrale anémométrique en C++17](docs/phase10_avionique.md)** — Modèle avionique pour simulateur d'entraînement : 12 exigences reliées à 12 tests, pannes de Pitot et de prise statique, comparateur à deux voies, mots ARINC 429. Contrôle croisé avec Python sur 5 000 points.
 
+**[Générateur de base de données de performances avion](docs/phase11_performance.md)** — Tables de décollage, montée et croisière d'un turbopropulseur régional, dans une base SQL traçable. Modèle pédagogique calé sur 4 chiffres publics de l'ATR 72-600 ; 19 des 21 autres sont retrouvés à moins de 5 %.
+
 ![huit](results/huit/animation.gif)
 
 ## Lancer
@@ -61,6 +63,7 @@ python -m pytest -q            # 36 tests
 | `px4/` | PX4 v1.18 + Gazebo dans Docker, pilotage offboard avec MAVSDK (`offboard.py`) |
 | `crazyflie/` | Contrôleur en C pour le firmware du Crazyflie, test SIL, compilation, script de vol |
 | `avionique/` | Centrale anémométrique en C++17 (CMake, CTest), pannes et ARINC 429 |
+| `performance/` | Générateur de performances avion : modèle, calage, base SQLite, contrôles, export CSV |
 | `tests/` | Tests du modèle, du mixeur et du vol en boucle fermée |
 
 ## Modèle physique

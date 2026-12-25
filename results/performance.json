@@ -1,0 +1,364 @@
+{
+ "interpolation": {
+  "decollage": {
+   "points": 300,
+   "refuses": 35,
+   "reponses_a_tort": 0,
+   "longueur_m": {
+    "mediane": 0.00507,
+    "p95": 0.01543,
+    "max": 0.02154
+   },
+   "v2_kt": {
+    "mediane": 0.00023,
+    "p95": 0.00054,
+    "max": 0.00056
+   }
+  },
+  "montee": {
+   "points": 300,
+   "refuses": 15,
+   "reponses_a_tort": 0,
+   "vz_ft_min": {
+    "mediane": 0.00355,
+    "p95": 0.01094,
+    "max": 0.02467
+   },
+   "temps_min": {
+    "mediane": 0.01069,
+    "p95": 0.0277,
+    "max": 0.08732
+   },
+   "distance_nm": {
+    "mediane": 0.01436,
+    "p95": 0.0361,
+    "max": 0.11258
+   },
+   "carburant_kg": {
+    "mediane": 0.00622,
+    "p95": 0.01888,
+    "max": 0.04568
+   }
+  },
+  "croisiere_max": {
+   "points": 300,
+   "refuses": 5,
+   "reponses_a_tort": 0,
+   "tas_kt": {
+    "mediane": 0.00066,
+    "p95": 0.00656,
+    "max": 0.0098
+   },
+   "cas_kt": {
+    "mediane": 0.00041,
+    "p95": 0.00674,
+    "max": 0.00989
+   },
+   "debit_kg_h": {
+    "mediane": 0.00046,
+    "p95": 0.0137,
+    "max": 0.02012
+   },
+   "nm_par_kg": {
+    "mediane": 0.00045,
+    "p95": 0.00782,
+    "max": 0.01164
+   }
+  },
+  "croisiere_economique": {
+   "points": 300,
+   "refuses": 3,
+   "reponses_a_tort": 0,
+   "tas_kt": {
+    "mediane": 0.00098,
+    "p95": 0.00287,
+    "max": 0.00962
+   },
+   "cas_kt": {
+    "mediane": 0.00095,
+    "p95": 0.00286,
+    "max": 0.00968
+   },
+   "debit_kg_h": {
+    "mediane": 0.00129,
+    "p95": 0.00419,
+    "max": 0.01109
+   },
+   "nm_par_kg": {
+    "mediane": 0.00032,
+    "p95": 0.00117,
+    "max": 0.0027
+   }
+  }
+ },
+ "fiche_2020": {
+  "comparaison": [
+   [
+    "calage",
+    "vz_montee_sol",
+    1355.0,
+    "ft/min",
+    1354.9980770729135,
+    -1.4191343812308688e-06
+   ],
+   [
+    "calage",
+    "temps_montee_fl170",
+    17.5,
+    "min",
+    17.500641924696215,
+    3.668141121226931e-05
+   ],
+   [
+    "calage",
+    "vitesse_croisiere_fl200",
+    270.0,
+    "kt",
+    269.996413594483,
+    -1.3282983396312176e-05
+   ],
+   [
+    "calage",
+    "debit_croisiere_fl200",
+    670.0,
+    "kg/h",
+    669.9956230921549,
+    -6.532698276218163e-06
+   ],
+   [
+    "verification",
+    "vitesse_croisiere_max",
+    275.0,
+    "kt",
+    276.7498791522393,
+    0.006363196917233971
+   ],
+   [
+    "verification",
+    "debit_croisiere_max",
+    762.0,
+    "kg/h",
+    877.6019620030291,
+    0.15170861155253168
+   ],
+   [
+    "verification",
+    "decollage_masse_max",
+    1279.0,
+    "m",
+    1329.3494807454226,
+    0.039366286743879986
+   ],
+   [
+    "verification",
+    "decollage_300nm",
+    1156.0,
+    "m",
+    1191.284190902959,
+    0.03052265649044883
+   ],
+   [
+    "verification",
+    "decollage_300nm_3000ft_isa10",
+    1383.0,
+    "m",
+    1385.4581612015727,
+    0.0017774122932556757
+   ],
+   [
+    "verification",
+    "plafond_un_moteur",
+    10000.0,
+    "ft",
+    10416.77358614379,
+    0.041677358614379045
+   ],
+   [
+    "verification",
+    "carburant_200nm",
+    638.0,
+    "kg",
+    625.0086834626071,
+    -0.020362565105631503
+   ],
+   [
+    "verification",
+    "temps_200nm",
+    61.0,
+    "min",
+    62.51002007997402,
+    0.02475442754055779
+   ],
+   [
+    "verification",
+    "carburant_300nm",
+    879.0,
+    "kg",
+    873.7710664337163,
+    -0.005948729882006454
+   ],
+   [
+    "verification",
+    "temps_300nm",
+    84.0,
+    "min",
+    84.71119400218232,
+    0.008466595264075227
+   ],
+   [
+    "verification",
+    "rayon_max_passagers",
+    758.0,
+    "NM",
+    744.7356235701591,
+    -0.017499177348075046
+   ]
+  ],
+  "lignes_et_hors_domaine": {
+   "decollage": [
+    1008,
+    92
+   ],
+   "montee": [
+    420,
+    28
+   ],
+   "croisiere": [
+    840,
+    14
+   ]
+  },
+  "controles_et_reussis": [
+   17,
+   17
+  ]
+ },
+ "fiche_2022": {
+  "comparaison": [
+   [
+    "seconde_fiche",
+    "decollage_masse_max",
+    1315.0,
+    "m",
+    1353.196639859366,
+    0.029046874417768986
+   ],
+   [
+    "seconde_fiche",
+    "decollage_300nm",
+    1185.0,
+    "m",
+    1207.9668117555086,
+    0.019381275743045157
+   ],
+   [
+    "seconde_fiche",
+    "plafond_un_moteur",
+    9800.0,
+    "ft",
+    10093.195137392286,
+    0.029917871162478127
+   ],
+   [
+    "seconde_fiche",
+    "carburant_200nm",
+    616.0,
+    "kg",
+    609.153827546379,
+    -0.011113916320813266
+   ],
+   [
+    "seconde_fiche",
+    "carburant_300nm",
+    861.0,
+    "kg",
+    851.2548108326112,
+    -0.011318454317524762
+   ],
+   [
+    "seconde_fiche",
+    "carburant_400nm",
+    1106.0,
+    "kg",
+    1094.2956495636372,
+    -0.010582595331250277
+   ],
+   [
+    "seconde_fiche",
+    "temps_vol_200nm",
+    52.0,
+    "min",
+    52.691566672252094,
+    0.013299359081770934
+   ],
+   [
+    "seconde_fiche",
+    "temps_vol_300nm",
+    75.0,
+    "min",
+    74.96546399759684,
+    -0.00046048003204213206
+   ],
+   [
+    "seconde_fiche",
+    "temps_vol_400nm",
+    98.0,
+    "min",
+    97.32178392984186,
+    -0.006920572144470838
+   ],
+   [
+    "seconde_fiche",
+    "rayon_max_passagers",
+    683.0,
+    "NM",
+    727.0411017350852,
+    0.06448184734273088
+   ]
+  ],
+  "lignes_et_hors_domaine": {
+   "decollage": [
+    1008,
+    100
+   ],
+   "montee": [
+    420,
+    30
+   ],
+   "croisiere": [
+    840,
+    14
+   ]
+  },
+  "controles_et_reussis": [
+   17,
+   17
+  ]
+ },
+ "croisiere_max_95pc_masse": {
+  "100": [
+   276.7,
+   877.6
+  ],
+  "120": [
+   276.3,
+   832.6
+  ],
+  "140": [
+   275.6,
+   789.4
+  ],
+  "160": [
+   274.5,
+   747.9
+  ],
+  "180": [
+   272.9,
+   708.2
+  ],
+  "200": [
+   270.6,
+   670.0
+  ]
+ }
+}

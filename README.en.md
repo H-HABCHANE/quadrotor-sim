@@ -10,6 +10,8 @@
 
 **[Air data computer in C++17](docs/phase10_avionique.md)** — Avionics model for a training simulator: 12 requirements traced to 12 tests, pitot and static port failures, two-channel comparator, ARINC 429 words. Cross-checked against Python on 5,000 points.
 
+**[Aircraft performance database generator](docs/phase11_performance.md)** — Take-off, climb and cruise tables for a regional turboprop in a traceable SQL database. Teaching model tuned on 4 public ATR 72-600 figures; 19 of the other 21 are matched within 5 %. Not for operational use.
+
 A quadrotor simulator written from scratch in Python. It covers:
 
 - **6-DOF dynamics:** quaternions, RK4 integration, first-order motors.

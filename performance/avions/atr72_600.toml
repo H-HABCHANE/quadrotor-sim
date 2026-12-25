@@ -1,0 +1,71 @@
+# Avion régional à deux turbopropulseurs, d'après la fiche publique de l'ATR 72-600 (moteurs PW127M).
+# Modèle pédagogique : NE PAS utiliser en exploitation. Chaque valeur porte son origine :
+#   fiche     = fiche publique ATR 72-600, 2020
+#   cale      = réglée pour retrouver les 4 points de calage ci-dessous
+#   hypothese = choisie par l'auteur, à vérifier
+nom = "ATR 72-600 (modèle pédagogique)"
+source = "https://www.atr-aircraft.com/wp-content/uploads/2020/07/Factsheets_-_ATR_72-600.pdf"
+
+[parametres]            # nom = [valeur, unité, origine]
+surface_aile = [61.0, "m2", "fiche"]
+envergure = [27.05, "m", "fiche"]
+diametre_helice = [3.93, "m", "fiche"]
+masse_max_decollage = [22800, "kg", "fiche"]
+masse_max_atterrissage = [22350, "kg", "fiche"]
+masse_max_sans_carburant = [20800, "kg", "fiche"]
+masse_a_vide = [13450, "kg", "fiche"]
+carburant_max = [5000, "kg", "fiche"]
+p_decollage = [2475, "shp", "fiche"]
+p_decollage_un_moteur = [2750, "shp", "fiche"]
+p_continue = [2500, "shp", "fiche"]
+p_montee = [2192, "shp", "fiche"]
+p_croisiere = [2132, "shp", "fiche"]
+v2_masse_max = [116, "kt CAS", "fiche"]
+v_montee = [170, "kt CAS", "fiche"]
+cx0 = [0.027117, "-", "cale"]
+rendement_helice = [0.89614, "-", "cale"]
+p_thermique_sol = [2410.9, "shp", "cale"]
+cs = [0.25451, "kg/kWh", "cale"]
+# conso_a_vide et manoeuvres : ajoutées après une première comparaison où le carburant d'étape était trop bas de 13 à 23 %
+conso_a_vide = [0.23, "part de la puissance de décollage", "hypothese"]
+manoeuvres = [4, "min", "hypothese"]
+oswald = [0.85, "-", "hypothese"]
+exposant_densite = [0.75, "-", "hypothese"]
+perte_par_degre = [0.006, "1/K", "hypothese"]
+cx0_un_moteur = [0.004, "-", "hypothese"]
+cx0_decollage = [0.030, "-", "hypothese"]
+cz_roulage = [0.7, "-", "hypothese"]
+frottement = [0.02, "-", "hypothese"]
+freinage = [0.35, "-", "hypothese"]
+vmo = [250, "kt CAS", "hypothese"]
+mmo = [0.55, "-", "hypothese"]
+plafond = [25000, "ft", "hypothese"]
+v_descente = [240, "kt CAS", "hypothese"]
+vz_descente = [1500, "ft/min", "hypothese"]
+masse_passager = [95, "kg", "hypothese"]
+
+[calage]                # points de la fiche utilisés pour régler les 4 paramètres « cale »
+vz_montee_sol = [1355, "ft/min"]
+temps_montee_fl170 = [17.5, "min"]
+vitesse_croisiere_fl200 = [270, "kt"]            # fiche 2022, 95 % de 23 000 kg
+debit_croisiere_fl200 = [670, "kg/h"]            # fiche 2022 : 650 kg/h, avec 3 % de moins que le PW127M
+
+[verification]          # points de la fiche absents du réglage numérique, mais vus pendant la mise au point
+vitesse_croisiere_max = [275, "kt"]
+debit_croisiere_max = [762, "kg/h"]
+decollage_masse_max = [1279, "m"]
+decollage_300nm = [1156, "m"]
+decollage_300nm_3000ft_isa10 = [1383, "m"]
+plafond_un_moteur = [10000, "ft"]
+carburant_200nm = [638, "kg"]
+temps_200nm = [61, "min"]
+carburant_300nm = [879, "kg"]
+temps_300nm = [84, "min"]
+rayon_max_passagers = [758, "NM"]
+
+[grille]
+masse = [14000, 16000, 18000, 20000, 21000, 22000, 22800]
+ecart_isa = [-20, -10, 0, 10, 20, 30]
+niveau = [0, 30, 60, 90, 120, 150, 180, 200, 220, 250]
+terrain_ft = [0, 1000, 2000, 3000, 4000, 6000]
+vent_kt = [-10, 0, 10, 20]

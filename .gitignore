@@ -8,3 +8,4 @@ crazyflie/build/
 crazyflie/app_cascade/build/
 *.o
 .*.cmd
+performances.db
