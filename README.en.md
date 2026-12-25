@@ -6,6 +6,8 @@
 
 **[Multidisciplinary optimization with GEMSEO and OpenMDAO](docs/phase8_mdo.md)** — Mass/endurance Pareto front with mixed variables and uncertainties. Both tools agree within 0.01 g on 23 cases, cross-checked by a grid search.
 
+**[Fixed-wing eVTOL preliminary sizing](docs/phase9_evtol.md)** — Lifting-line and vortex-lattice wing models (within 0.2 % of a published reference), loads, balance and take-off mass optimized with OpenMDAO.
+
 A quadrotor simulator written from scratch in Python. It covers:
 
 - **6-DOF dynamics:** quaternions, RK4 integration, first-order motors.

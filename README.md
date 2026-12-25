@@ -13,6 +13,8 @@ est traduit en C et compilé dans le firmware d'un Crazyflie 2.1+ pour voler sur
 
 **[Optimisation multidisciplinaire avec GEMSEO et OpenMDAO](docs/phase8_mdo.md)** — Front masse/autonomie avec variables mixtes et incertitudes. Les deux outils donnent la même masse à moins de 0,01 g sur 23 cas, résultat contrôlé par une grille.
 
+**[Prédimensionnement d'un eVTOL à voilure fixe](docs/phase9_evtol.md)** — Aile calculée par ligne portante et VLM (0,2 % d'écart avec une référence publiée), charges, centrage et masse optimisée avec OpenMDAO. L'aile devient rentable vers 8 km.
+
 ![huit](results/huit/animation.gif)
 
 ## Lancer
